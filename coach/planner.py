@@ -3,11 +3,11 @@
 from typing import Any, Dict, List
 
 
-def _determine_intensity(activity_level: str, bmi_status: str) -> str:
-    """Select an appropriate starting intensity based on activity and BMI."""
-    if activity_level in {"sedentary", "light"} or bmi_status == "high":
+def _determine_intensity(activity_level: str, bmi_status: str, age: int = 30) -> str:
+    """Select an appropriate starting intensity based on activity, BMI, and age."""
+    if activity_level in {"sedentary", "light"} or bmi_status == "high" or age >= 50:
         return "Low-to-Moderate (Joint-Friendly)"
-    if activity_level == "moderate":
+    if activity_level == "moderate" or age >= 40:
         return "Moderate"
     return "Moderate-to-High"
 
@@ -26,9 +26,10 @@ def generate_workout_plan(
     activity_level: str,
     workout_time: int,
     bmi_status: str,
+    age: int = 30,
 ) -> Dict[str, Any]:
     """Generate a 7-day personalized workout schedule."""
-    intensity = _determine_intensity(activity_level, bmi_status)
+    intensity = _determine_intensity(activity_level, bmi_status, age=age)
     bucket = _time_bucket(workout_time)
 
     warmup_mins = 5 if bucket == "short" else 7
@@ -273,8 +274,18 @@ def generate_workout_plan(
             },
         ]
 
+    activity_label = activity_level.replace("_", " ")
+    goal_label = goal.replace("_", " ")
+    age_note = " with extra recovery and joint-friendly pacing for your age" if age >= 40 else ""
+    rationale = (
+        f"Chosen for your {goal_label} goal, {activity_label} baseline, and "
+        f"{workout_time}-minute daily window{age_note}—balancing {warmup_mins} min warm-up, "
+        f"{main_mins} min focused work, and {cooldown_mins} min cool-down."
+    )
+
     return {
         "summary": summary,
+        "rationale": rationale,
         "intensity": intensity,
         "session_structure": {
             "warmup_min": warmup_mins,
@@ -363,9 +374,17 @@ def generate_diet_plan(
         )
 
     hydration_liters = 2.5 if target_calories < 2200 else 3.0
+    pref_label = "Vegetarian" if diet_preference == "veg" else "Non-Vegetarian"
+    goal_label = goal.replace("_", " ")
+    rationale = (
+        f"Structured around {pref_label.lower()} whole foods split into 5 balanced meals "
+        f"to hit ~{target_calories} kcal/day and {macros['protein_g']}g protein for your {goal_label} goal."
+    )
+
     return {
-        "preference_label": "Vegetarian" if diet_preference == "veg" else "Non-Vegetarian",
+        "preference_label": pref_label,
         "daily_calories": target_calories,
+        "rationale": rationale,
         "macros": macros,
         "hydration_target_liters": hydration_liters,
         "meals": meals,

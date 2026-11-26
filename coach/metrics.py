@@ -53,6 +53,25 @@ def calculate_bmi(weight_kg: float, height_cm: float) -> Dict[str, Any]:
     healthy_min_kg = round(18.5 * (height_m ** 2), 1)
     healthy_max_kg = round(24.9 * (height_m ** 2), 1)
 
+    rationale_map = {
+        "below_normal": (
+            f"At {bmi} BMI ({category}), prioritizing nutrient-dense calories and "
+            "strength work helps build healthy lean mass safely."
+        ),
+        "normal": (
+            f"At {bmi} BMI ({category}), you are within the standard healthy range "
+            f"({healthy_min_kg}-{healthy_max_kg} kg), giving flexibility for your goal."
+        ),
+        "above_normal": (
+            f"At {bmi} BMI ({category}), pairing sustainable calorie control with "
+            "progressive resistance and cardio supports steady body-composition progress."
+        ),
+        "high": (
+            f"At {bmi} BMI ({category}), we emphasize joint-friendly movement and "
+            "a gradual, sustainable calorie deficit."
+        ),
+    }
+
     return {
         "value": bmi,
         "category": category,
@@ -61,6 +80,7 @@ def calculate_bmi(weight_kg: float, height_cm: float) -> Dict[str, Any]:
             "min": healthy_min_kg,
             "max": healthy_max_kg,
         },
+        "rationale": rationale_map[status],
     }
 
 
@@ -106,12 +126,30 @@ def calculate_daily_calories(
     carbs_g = round((target_calories * ratios["carbs"]) / 4.0)
     fat_g = round((target_calories * ratios["fat"]) / 9.0)
 
+    activity_label = activity_level.replace("_", " ")
+    if goal == "lose_weight":
+        goal_note = (
+            f"a safe {floor} kcal minimum floor was applied to protect energy and nutrition"
+            if floor_applied
+            else "a moderate 450 kcal deficit supports steady fat loss while preserving muscle (35% protein)"
+        )
+    elif goal == "gain_muscle":
+        goal_note = "a 350 kcal surplus with 30% protein and 45% carbs fuels hypertrophy and recovery"
+    else:
+        goal_note = "maintenance calories with balanced macros (25% protein, 45% carbs, 30% fat) sustain energy"
+
+    rationale = (
+        f"Your {bmr} kcal BMR scaled by your {activity_label} lifestyle gives {tdee} kcal maintenance; "
+        f"{goal_note}."
+    )
+
     return {
         "bmr": bmr,
         "tdee": tdee,
         "target_calories": target_calories,
         "calorie_adjustment": target_calories - tdee,
         "floor_applied": floor_applied,
+        "rationale": rationale,
         "macros": {
             "protein_g": protein_g,
             "carbs_g": carbs_g,

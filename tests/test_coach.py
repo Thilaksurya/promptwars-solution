@@ -86,9 +86,11 @@ def test_workout_and_diet_plan_generation():
         activity_level="light",
         workout_time=30,
         bmi_status="normal",
+        age=45,
     )
     assert len(workout["weekly_schedule"]) == 7
     assert workout["session_structure"]["warmup_min"] > 0
+    assert "rationale" in workout and "recovery" in workout["rationale"]
 
     diet = generate_diet_plan(
         diet_preference="non_veg",
@@ -98,6 +100,7 @@ def test_workout_and_diet_plan_generation():
     )
     assert diet["preference_label"] == "Non-Vegetarian"
     assert len(diet["meals"]) == 5
+    assert "rationale" in diet and "1800" in diet["rationale"]
 
 
 def test_flask_endpoints():

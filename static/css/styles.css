@@ -272,6 +272,16 @@ button:focus-visible {
   color: var(--text-secondary);
 }
 
+.rationale-note {
+  margin: 0.75rem 0 1rem;
+  padding: 0.6rem 0.8rem;
+  background-color: #f0fdfa;
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  font-size: 0.88rem;
+  color: #0f172a;
+}
+
 .badge {
   display: inline-block;
   padding: 0.25rem 0.65rem;

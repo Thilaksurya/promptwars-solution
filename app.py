@@ -76,6 +76,7 @@ def create_app() -> Flask:
             activity_level=profile.activity_level,
             workout_time=profile.workout_time,
             bmi_status=bmi_info["status"],
+            age=profile.age,
         )
         diet_plan = generate_diet_plan(
             diet_preference=profile.diet_preference,

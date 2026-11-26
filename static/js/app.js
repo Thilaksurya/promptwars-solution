@@ -116,6 +116,7 @@
     bmiBadge.className = `badge badge-${bmi.status}`;
     document.getElementById("bmi-range").textContent =
       `Healthy weight range for your height: ${bmi.healthy_weight_range_kg.min} - ${bmi.healthy_weight_range_kg.max} kg`;
+    document.getElementById("bmi-rationale").textContent = `Why: ${bmi.rationale}`;
 
     // Calories Card
     document.getElementById("target-calories").textContent = calories.target_calories.toLocaleString();
@@ -124,6 +125,7 @@
     const floorNote = calories.floor_applied ? " (safe minimum floor applied)" : "";
     document.getElementById("calorie-breakdown").textContent =
       `BMR: ${calories.bmr} kcal · Maintenance (TDEE): ${calories.tdee} kcal · ${diffLabel}${floorNote}`;
+    document.getElementById("calorie-rationale").textContent = `Why: ${calories.rationale}`;
 
     const macroPills = document.getElementById("macro-pills");
     macroPills.innerHTML = "";
@@ -142,6 +144,7 @@
     // Workout Plan
     document.getElementById("workout-intensity").textContent = workout_plan.intensity;
     document.getElementById("workout-summary").textContent = workout_plan.summary;
+    document.getElementById("workout-rationale").textContent = `Why: ${workout_plan.rationale}`;
     const struct = workout_plan.session_structure;
     document.getElementById("session-structure").textContent =
       `Session Split: ${struct.warmup_min} min warm-up · ${struct.main_workout_min} min main workout · ${struct.cooldown_min} min cool-down`;
@@ -184,6 +187,7 @@
 
     // Diet Plan
     document.getElementById("diet-preference-badge").textContent = diet_plan.preference_label;
+    document.getElementById("diet-rationale").textContent = `Why: ${diet_plan.rationale}`;
     const mealsContainer = document.getElementById("diet-meals");
     mealsContainer.innerHTML = "";
     diet_plan.meals.forEach((meal) => {
