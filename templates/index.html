@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VitalCoach — Personal Health &amp; Fitness Coach</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">VC</span>
+        <div>
+          <h1>VitalCoach</h1>
+          <p class="subtitle">Personalized BMI, Daily Calories, Workout &amp; Diet Planner</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container layout-grid">
+    <section class="card form-card" aria-labelledby="profile-heading">
+      <h2 id="profile-heading">Your Profile &amp; Goals</h2>
+      <p class="section-intro">
+        Enter your details below to calculate your BMI, daily calorie target, and a tailored 7-day workout and meal plan.
+      </p>
+
+      <div id="form-error-summary" class="alert-error" role="alert" hidden></div>
+
+      <form id="coach-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="age">Age (years) <span aria-hidden="true">*</span></label>
+            <input
+              type="number"
+              id="age"
+              name="age"
+              min="13"
+              max="100"
+              step="1"
+              placeholder="e.g. 28"
+              required
+              aria-describedby="age-hint age-error"
+            >
+            <small id="age-hint" class="hint">13 to 100 years</small>
+            <span id="age-error" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label for="gender">Gender <span aria-hidden="true">*</span></label>
+            <select id="gender" name="gender" required aria-describedby="gender-error">
+              <option value="">Select gender</option>
+              <option value="female">Female</option>
+              <option value="male">Male</option>
+              <option value="other">Other / Prefer not to say</option>
+            </select>
+            <span id="gender-error" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label for="weight_kg">Weight (kg) <span aria-hidden="true">*</span></label>
+            <input
+              type="number"
+              id="weight_kg"
+              name="weight_kg"
+              min="25"
+              max="300"
+              step="0.1"
+              placeholder="e.g. 70"
+              required
+              aria-describedby="weight-hint weight_kg-error"
+            >
+            <small id="weight-hint" class="hint">25 to 300 kg</small>
+            <span id="weight_kg-error" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label for="height_cm">Height (cm) <span aria-hidden="true">*</span></label>
+            <input
+              type="number"
+              id="height_cm"
+              name="height_cm"
+              min="100"
+              max="250"
+              step="0.1"
+              placeholder="e.g. 172"
+              required
+              aria-describedby="height-hint height_cm-error"
+            >
+            <small id="height-hint" class="hint">100 to 250 cm</small>
+            <span id="height_cm-error" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label for="goal">Fitness Goal <span aria-hidden="true">*</span></label>
+            <select id="goal" name="goal" required aria-describedby="goal-error">
+              <option value="">Select a goal</option>
+              <option value="lose_weight">Lose Weight</option>
+              <option value="gain_muscle">Gain Muscle</option>
+              <option value="stay_fit">Stay Fit</option>
+            </select>
+            <span id="goal-error" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label for="activity_level">Activity Level <span aria-hidden="true">*</span></label>
+            <select id="activity_level" name="activity_level" required aria-describedby="activity_level-error">
+              <option value="">Select activity level</option>
+              <option value="sedentary">Sedentary (desk job, little exercise)</option>
+              <option value="light">Lightly Active (1-3 days/week)</option>
+              <option value="moderate">Moderately Active (3-5 days/week)</option>
+              <option value="active">Very Active (6-7 days/week)</option>
+              <option value="very_active">Athlete / Physical Job</option>
+            </select>
+            <span id="activity_level-error" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label for="diet_preference">Diet Preference <span aria-hidden="true">*</span></label>
+            <select id="diet_preference" name="diet_preference" required aria-describedby="diet_preference-error">
+              <option value="">Select diet preference</option>
+              <option value="veg">Vegetarian</option>
+              <option value="non_veg">Non-Vegetarian</option>
+            </select>
+            <span id="diet_preference-error" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label for="workout_time">Available Workout Time (min/day) <span aria-hidden="true">*</span></label>
+            <input
+              type="number"
+              id="workout_time"
+              name="workout_time"
+              min="15"
+              max="180"
+              step="5"
+              placeholder="e.g. 45"
+              required
+              aria-describedby="workout_time-hint workout_time-error"
+            >
+            <small id="workout_time-hint" class="hint">15 to 180 minutes per session</small>
+            <span id="workout_time-error" class="field-error" role="alert"></span>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submit-btn" class="btn-primary">
+            Generate My Plan
+          </button>
+          <button type="reset" id="reset-btn" class="btn-secondary">
+            Reset
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section
+      id="results-section"
+      class="results-column"
+      aria-labelledby="results-heading"
+      aria-live="polite"
+    >
+      <div id="empty-state" class="card empty-card">
+        <h2 id="results-heading">Your Personalized Plan</h2>
+        <p>
+          Fill out your profile and click <strong>Generate My Plan</strong> to see your BMI breakdown,
+          daily calorie &amp; macro targets, a 7-day workout schedule, and a tailored daily meal plan.
+        </p>
+      </div>
+
+      <div id="plan-results" hidden>
+        <div class="metrics-grid">
+          <article class="card metric-card" aria-labelledby="bmi-heading">
+            <h2 id="bmi-heading">Body Mass Index (BMI)</h2>
+            <div class="metric-main">
+              <span id="bmi-value" class="metric-number">--</span>
+              <span id="bmi-badge" class="badge">--</span>
+            </div>
+            <p id="bmi-range" class="metric-detail"></p>
+          </article>
+
+          <article class="card metric-card" aria-labelledby="calories-heading">
+            <h2 id="calories-heading">Daily Calorie Target</h2>
+            <div class="metric-main">
+              <span id="target-calories" class="metric-number">--</span>
+              <span class="unit-label">kcal / day</span>
+            </div>
+            <p id="calorie-breakdown" class="metric-detail"></p>
+            <div class="macro-row" id="macro-pills"></div>
+          </article>
+        </div>
+
+        <article class="card plan-card" aria-labelledby="workout-heading">
+          <div class="plan-header">
+            <h2 id="workout-heading">7-Day Workout Plan</h2>
+            <span id="workout-intensity" class="badge badge-neutral"></span>
+          </div>
+          <p id="workout-summary" class="section-intro"></p>
+          <p id="session-structure" class="session-pill"></p>
+          <div id="workout-schedule" class="schedule-grid"></div>
+        </article>
+
+        <article class="card plan-card" aria-labelledby="diet-heading">
+          <div class="plan-header">
+            <h2 id="diet-heading">Daily Diet Plan</h2>
+            <span id="diet-preference-badge" class="badge badge-neutral"></span>
+          </div>
+          <div id="diet-meals" class="meals-list"></div>
+          <div class="tips-box">
+            <h3>Daily Nutrition Tips</h3>
+            <ul id="diet-tips"></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        VitalCoach provides general fitness and nutrition estimates for informational purposes only and is not a substitute for professional medical advice.
+      </p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>
